@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omkar Salvi | UI/UX Designer & Full Stack Developer</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#06b6d4', // Neon Cyan
+                        dark: '#020617',    // Deep Navy/Slate 950
+                        darker: '#0f172a',  // Slate 900
+                        cardBg: '#1e293b',  // Slate 800
+                        textGray: '#94a3b8' // Slate 400
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #020617; /* Deep Navy */
+            color: white;
+        }
+        
+        /* Custom Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Active State */
+        .nav-link.active {
+            color: #06b6d4;
+        }
+
+        /* Editorial Text Outline */
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            color: transparent;
+            transition: all 0.3s ease;
+        }
+        .section-title:hover .text-outline {
+            -webkit-text-stroke: 1px #06b6d4;
+        }
+
+        /* Timeline styling */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #020617;
+            border: 2px solid #06b6d4;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(6, 182, 212, 0.2); /* Cyan glow */
+        }
+
+        /* Chart styling */
+        .skill-chart-wrapper {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+        }
+        .skill-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-transparent border-b border-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-3xl font-display font-bold text-white tracking-widest uppercase">Omkar<span class="text-primary">.</span></a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-primary transition font-medium tracking-wide uppercase text-sm">Home</a>
+                <a href="#about" class="nav-link text-gray-400 hover:text-primary transition font-medium tracking-wide uppercase text-sm">About</a>
+                <a href="#services" class="nav-link text-gray-400 hover:text-primary transition font-medium tracking-wide uppercase text-sm">Services</a>
+                <a href="#skills" class="nav-link text-gray-400 hover:text-primary transition font-medium tracking-wide uppercase text-sm">Skills</a>
+                <a href="#resume" class="nav-link text-gray-400 hover:text-primary transition font-medium tracking-wide uppercase text-sm">Resume</a>
+                <a href="#portfolio" class="nav-link text-gray-400 hover:text-primary transition font-medium tracking-wide uppercase text-sm">Portfolio</a>
+                <a href="#contact" class="nav-link text-gray-400 hover:text-primary transition font-medium tracking-wide uppercase text-sm">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darker absolute w-full left-0 top-full border-t border-gray-800 p-6 flex flex-col space-y-6 shadow-2xl">
+            <a href="#home" class="mobile-link block text-white hover:text-primary uppercase tracking-widest font-display text-xl">Home</a>
+            <a href="#about" class="mobile-link block text-gray-400 hover:text-primary uppercase tracking-widest font-display text-xl">About</a>
+            <a href="#services" class="mobile-link block text-gray-400 hover:text-primary uppercase tracking-widest font-display text-xl">Services</a>
+            <a href="#skills" class="mobile-link block text-gray-400 hover:text-primary uppercase tracking-widest font-display text-xl">Skills</a>
+            <a href="#resume" class="mobile-link block text-gray-400 hover:text-primary uppercase tracking-widest font-display text-xl">Resume</a>
+            <a href="#portfolio" class="mobile-link block text-gray-400 hover:text-primary uppercase tracking-widest font-display text-xl">Portfolio</a>
+            <a href="#contact" class="mobile-link block text-gray-400 hover:text-primary uppercase tracking-widest font-display text-xl">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Corrected Padding & Alignment) -->
+    <section id="home" class="min-h-screen relative flex flex-col justify-center items-center bg-dark overflow-hidden supports-[min-height:100dvh]:min-h-[100dvh]">
+        
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-slate-800 via-dark to-dark z-0 opacity-40"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <!-- Main Content Container -->
+        <!-- Added padding-bottom to prevent overlap with footer and flex-grow to center correctly -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 flex flex-col items-center justify-center flex-grow pt-24 pb-32 md:pt-20 md:pb-20">
+            
+            <!-- Top Text Layer -->
+            <h1 class="font-display text-[13vw] md:text-[11rem] leading-none font-bold text-white tracking-tighter opacity-90 select-none z-0 mix-blend-overlay">
+                DESIGNER
+            </h1>
+
+            <!-- Sandwich Image Layer -->
+            <!-- Adjusted margins to be tighter but safe -->
+            <div class="relative -mt-[4vw] md:-mt-[4.5rem] z-10 group">
+                <div class="relative w-[60vw] h-[75vw] md:w-[400px] md:h-[500px] lg:w-[450px] lg:h-[550px]">
+                    <img src="profile.png" 
+                         alt="Omkar Salvi" 
+                         class="w-full h-full object-cover rounded-t-full rounded-b-xl grayscale hover:grayscale-0 transition duration-700 ease-out shadow-[0_20px_50px_rgba(6,182,212,0.15)] border-b-4 border-primary">
+                    
+                    <!-- Circular Scroll Text -->
+                    <div class="absolute -bottom-8 -left-8 md:-bottom-12 md:-left-12 hidden sm:block">
+                        <svg class="w-24 h-24 md:w-32 md:h-32 animate-spin-slow" viewBox="0 0 100 100">
+                            <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
+                            <text fill="#06b6d4" font-size="12" font-weight="bold" letter-spacing="2">
+                                <textPath xlink:href="#circlePath">SCROLL DOWN • VIEW PORTFOLIO •</textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center text-white">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Text Layer -->
+            <h1 class="font-display text-[13vw] md:text-[11rem] leading-none font-bold text-outline tracking-tighter -mt-[5vw] md:-mt-[5.5rem] z-20 select-none text-center pointer-events-none">
+                DEVELOPER
+            </h1>
+            
+            <!-- Introduction Text -->
+            <div class="mt-6 md:mt-10 text-center max-w-xl px-6 relative z-30">
+                <p class="text-gray-400 text-sm md:text-lg tracking-widest uppercase font-light">
+                    UI/UX Expert & Full Stack Engineer based in <span class="text-primary font-bold">Pune, India</span>
+                </p>
+                <div class="mt-6">
+                    <a href="#contact" class="inline-block border border-primary text-primary px-8 py-3 rounded-full font-display font-bold tracking-wider hover:bg-primary hover:text-dark transition duration-300 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+                        LET'S WORK TOGETHER
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marquee Footer -->
+        <div class="absolute bottom-0 left-0 w-full border-t border-slate-800 py-3 overflow-hidden z-40 bg-dark/90 backdrop-blur-md">
+            <div class="whitespace-nowrap animate-marquee flex gap-16 text-slate-500 font-display font-bold uppercase tracking-widest text-xs md:text-sm">
+                <span>UI/UX Design</span> <span>•</span> 
+                <span>Figma</span> <span>•</span> 
+                <span>Angular</span> <span>•</span> 
+                <span>React JS</span> <span>•</span> 
+                <span>Node.js</span> <span>•</span> 
+                <span>Python</span> <span>•</span>
+                <span>AWS Cloud</span> <span>•</span>
+                <span>MySQL</span> <span>•</span>
+                <span>UI/UX Design</span> <span>•</span> 
+                <span>Figma</span> <span>•</span> 
+                <span>Angular</span> <span>•</span> 
+                <span>React JS</span> <span>•</span> 
+                <span>Node.js</span> <span>•</span> 
+                <span>Python</span> <span>•</span>
+                <span>AWS Cloud</span> <span>•</span>
+                <span>MySQL</span> <span>•</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-dark relative">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 fade-in-up section-title">
+                <h2 class="font-display text-6xl md:text-8xl font-bold uppercase leading-none">
+                    About <span class="text-outline">Me</span>
+                </h2>
+                <div class="h-1 w-24 bg-primary mt-4 shadow-[0_0_10px_#06b6d4]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative fade-in-up group">
+                    <div class="absolute inset-0 border-2 border-primary translate-x-4 translate-y-4 rounded-xl transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2 shadow-[0_0_20px_rgba(6,182,212,0.2)]"></div>
+                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Workspace" class="relative rounded-xl shadow-2xl w-full object-cover h-[500px] grayscale group-hover:grayscale-0 transition duration-500">
+                    
+                    <!-- Stats Card Overlay -->
+                    <div class="absolute -bottom-6 -right-6 bg-cardBg border border-slate-700 p-8 rounded-none shadow-2xl hidden md:block">
+                        <p class="font-display text-6xl font-bold text-primary mb-0 leading-none">1+</p>
+                        <p class="text-gray-400 text-xs font-bold uppercase tracking-widest mt-2">Years of<br>Exp</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up delay-100">
+                    <h3 class="font-display text-3xl md:text-4xl font-medium mb-6 leading-tight">Detail-oriented <span class="text-primary">UI/UX</span> & <span class="text-primary">Front-End</span> Developer.</h3>
+                    <p class="text-gray-400 mb-8 leading-relaxed font-light text-lg">
+                        I am a motivated developer with hands-on experience in designing and developing responsive, user-centric web interfaces. Skilled in HTML5, CSS3, JavaScript, and Angular, with strong proficiency in Figma for wireframing and prototyping. I bridge the gap between design and code, ensuring pixel-perfect implementation.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8 mb-10 text-sm tracking-wide">
+                        <div class="border-b border-slate-800 pb-2">
+                            <span class="text-slate-500 uppercase font-bold text-xs block mb-1">Name</span>
+                            <span class="text-white text-lg">Omkar Salvi</span>
+                        </div>
+                        <div class="border-b border-slate-800 pb-2">
+                            <span class="text-slate-500 uppercase font-bold text-xs block mb-1">Email</span>
+                            <span class="text-white text-lg">omkarsalvi309@gmail.com</span>
+                        </div>
+                        <div class="border-b border-slate-800 pb-2">
+                            <span class="text-slate-500 uppercase font-bold text-xs block mb-1">Role</span>
+                            <span class="text-white text-lg">UI/UX & Web Developer</span>
+                        </div>
+                        <div class="border-b border-slate-800 pb-2">
+                            <span class="text-slate-500 uppercase font-bold text-xs block mb-1">Location</span>
+                            <span class="text-white text-lg">Pune, India</span>
+                        </div>
+                    </div>
+
+                    <a href="Omkar Salvi Resume  UI.pdf" class="inline-flex items-center gap-2 border border-primary text-primary hover:bg-primary hover:text-dark font-display font-bold uppercase tracking-widest py-4 px-10 transition duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] hover:shadow-[0_0_25px_rgba(6,182,212,0.4)]">
+                        Download CV <i class="fas fa-download"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-darker text-white">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 fade-in-up section-title text-right">
+                <h2 class="font-display text-6xl md:text-8xl font-bold uppercase leading-none">
+                    My <span class="text-outline">Services</span>
+                </h2>
+                <div class="h-1 w-24 bg-primary mt-4 ml-auto shadow-[0_0_10px_#06b6d4]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Item -->
+                <div class="group bg-cardBg p-10 border border-slate-800 hover:border-primary transition duration-500 fade-in-up">
+                    <i class="fas fa-layer-group text-4xl text-slate-500 group-hover:text-primary transition duration-300 mb-6"></i>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4">UI/UX Design</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Figma prototyping, wireframing, user flow planning, and high-fidelity mockups focusing on accessibility.</p>
+                </div>
+
+                <div class="group bg-cardBg p-10 border border-slate-800 hover:border-primary transition duration-500 fade-in-up delay-100">
+                    <i class="fas fa-code text-4xl text-slate-500 group-hover:text-primary transition duration-300 mb-6"></i>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4">Front-End Dev</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Responsive web design using HTML5, CSS3, JavaScript, and Angular. Building Single Page Applications (SPAs).</p>
+                </div>
+
+                <div class="group bg-cardBg p-10 border border-slate-800 hover:border-primary transition duration-500 fade-in-up delay-200">
+                    <i class="fas fa-server text-4xl text-slate-500 group-hover:text-primary transition duration-300 mb-6"></i>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4">Back-End Dev</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Developing robust backend systems with Python, PHP, and Node.js. Database management with MySQL & MongoDB.</p>
+                </div>
+                
+                <div class="group bg-cardBg p-10 border border-slate-800 hover:border-primary transition duration-500 fade-in-up">
+                    <i class="fas fa-cloud text-4xl text-slate-500 group-hover:text-primary transition duration-300 mb-6"></i>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4">Cloud Solutions</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Integration of AWS services (S3, EC2) for hosting, storage, and scalability of web applications.</p>
+                </div>
+
+                <div class="group bg-cardBg p-10 border border-slate-800 hover:border-primary transition duration-500 fade-in-up delay-100">
+                    <i class="fas fa-database text-4xl text-slate-500 group-hover:text-primary transition duration-300 mb-6"></i>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4">Data Visualization</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Creating interactive dashboards using Power BI and DAX to provide actionable business insights.</p>
+                </div>
+
+                <div class="group bg-cardBg p-10 border border-slate-800 hover:border-primary transition duration-500 fade-in-up delay-200">
+                    <i class="fas fa-bug text-4xl text-slate-500 group-hover:text-primary transition duration-300 mb-6"></i>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4">Testing</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Unit testing and debugging using Java, Selenium, and TestNG to ensure code quality and performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 fade-in-up section-title">
+                <h2 class="font-display text-6xl md:text-8xl font-bold uppercase leading-none">
+                    Tech <span class="text-outline">Stack</span>
+                </h2>
+                <div class="h-1 w-24 bg-primary mt-4 shadow-[0_0_10px_#06b6d4]"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <!-- Skill 1 -->
+                <div class="text-center fade-in-up group">
+                    <div class="skill-chart-wrapper mb-6 transition transform group-hover:scale-110 duration-300">
+                        <canvas id="skillChart1"></canvas>
+                        <div class="skill-percentage text-white">90%</div>
+                    </div>
+                    <h4 class="font-display uppercase tracking-widest text-sm text-gray-400">Figma / UI/UX</h4>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="text-center fade-in-up delay-100 group">
+                    <div class="skill-chart-wrapper mb-6 transition transform group-hover:scale-110 duration-300">
+                        <canvas id="skillChart2"></canvas>
+                        <div class="skill-percentage text-white">85%</div>
+                    </div>
+                    <h4 class="font-display uppercase tracking-widest text-sm text-gray-400">Angular / JS</h4>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="text-center fade-in-up delay-200 group">
+                    <div class="skill-chart-wrapper mb-6 transition transform group-hover:scale-110 duration-300">
+                        <canvas id="skillChart3"></canvas>
+                        <div class="skill-percentage text-white">80%</div>
+                    </div>
+                    <h4 class="font-display uppercase tracking-widest text-sm text-gray-400">Python / Node</h4>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="text-center fade-in-up delay-300 group">
+                    <div class="skill-chart-wrapper mb-6 transition transform group-hover:scale-110 duration-300">
+                        <canvas id="skillChart4"></canvas>
+                        <div class="skill-percentage text-white">75%</div>
+                    </div>
+                    <h4 class="font-display uppercase tracking-widest text-sm text-gray-400">AWS Cloud</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="py-24 bg-darker text-white">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 fade-in-up section-title text-center">
+                <h2 class="font-display text-6xl md:text-8xl font-bold uppercase leading-none">
+                    My <span class="text-outline">Journey</span>
+                </h2>
+                <div class="h-1 w-24 bg-primary mt-4 mx-auto shadow-[0_0_10px_#06b6d4]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <!-- Experience Column -->
+                <div class="fade-in-up">
+                    <h3 class="font-display text-3xl uppercase tracking-wide mb-10 text-primary flex items-center gap-3">
+                        <i class="fas fa-briefcase"></i> Experience
+                    </h3>
+                    <div class="relative ml-3 space-y-12">
+                        <div class="timeline-line"></div>
+                        
+                        <!-- Item 1 -->
+                        <div class="timeline-item pl-10 relative">
+                            <span class="text-primary font-display font-bold text-sm tracking-widest mb-2 block">Oct 2024 - Jan 2025</span>
+                            <h4 class="text-xl font-bold text-white mb-1">Web Developer Intern</h4>
+                            <p class="text-sm text-slate-500 mb-3 italic">Digiwork Online Services & Consultancy LLP</p>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">Developed single-page web apps, designed RESTful APIs, and integrated AWS services. Collaborated in Agile environments and conducted unit testing.</p>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="timeline-item pl-10 relative">
+                            <span class="text-primary font-display font-bold text-sm tracking-widest mb-2 block">Apr 2024 - May 2024</span>
+                            <h4 class="text-xl font-bold text-white mb-1">Web Design Intern</h4>
+                            <p class="text-sm text-slate-500 mb-3 italic">Sanity Technologies</p>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">Designed responsive websites using HTML5/CSS3/JS. Converted design mockups to functional code and optimized performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Column -->
+                <div class="fade-in-up delay-200">
+                    <h3 class="font-display text-3xl uppercase tracking-wide mb-10 text-primary flex items-center gap-3">
+                        <i class="fas fa-graduation-cap"></i> Education
+                    </h3>
+                    <div class="relative ml-3 space-y-12">
+                        <div class="timeline-line"></div>
+                        
+                        <!-- Item 1 -->
+                        <div class="timeline-item pl-10 relative">
+                            <span class="text-primary font-display font-bold text-sm tracking-widest mb-2 block">2025</span>
+                            <h4 class="text-xl font-bold text-white mb-1">M.Sc. in Computer Science</h4>
+                            <p class="text-sm text-slate-500 mb-3 italic">Yashwantrao Mohite College, Pune</p>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">Bharati Vidyapeeth University. <br> <span class="text-primary">CGPA: 9.19</span></p>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="timeline-item pl-10 relative">
+                            <span class="text-primary font-display font-bold text-sm tracking-widest mb-2 block">2023</span>
+                            <h4 class="text-xl font-bold text-white mb-1">B.Sc. in Computer Science</h4>
+                            <p class="text-sm text-slate-500 mb-3 italic">Marathwada Mitra Mandal's College</p>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">Savitribai Phule Pune University. <br> <span class="text-primary">CGPA: 8.27</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="mb-16 fade-in-up section-title flex flex-col md:flex-row justify-between items-end">
+                <div>
+                    <h2 class="font-display text-6xl md:text-8xl font-bold uppercase leading-none">
+                        Featured <span class="text-outline">Work</span>
+                    </h2>
+                    <div class="h-1 w-24 bg-primary mt-4 shadow-[0_0_10px_#06b6d4]"></div>
+                </div>
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-4 mt-8 md:mt-0">
+                    <button data-filter="all" class="filter-btn active text-sm font-bold uppercase tracking-widest px-6 py-3 border border-primary bg-primary text-dark transition hover:bg-white hover:text-dark hover:border-white shadow-[0_0_10px_rgba(6,182,212,0.3)]">All</button>
+                    <!-- NEW UI/UX Filter -->
+                    <button data-filter="uiux" class="filter-btn text-sm font-bold uppercase tracking-widest px-6 py-3 border border-slate-700 text-gray-400 transition hover:border-primary hover:text-primary">UI/UX</button>
+                    <button data-filter="web" class="filter-btn text-sm font-bold uppercase tracking-widest px-6 py-3 border border-slate-700 text-gray-400 transition hover:border-primary hover:text-primary">Web</button>
+                    <button data-filter="cloud" class="filter-btn text-sm font-bold uppercase tracking-widest px-6 py-3 border border-slate-700 text-gray-400 transition hover:border-primary hover:text-primary">Cloud</button>
+                    <button data-filter="data" class="filter-btn text-sm font-bold uppercase tracking-widest px-6 py-3 border border-slate-700 text-gray-400 transition hover:border-primary hover:text-primary">Data</button>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- NEW: Figma Project 1 (No Link) -->
+                <div class="project-card group relative overflow-hidden bg-cardBg cursor-pointer" data-category="uiux">
+                    <div class="overflow-hidden h-full">
+                        <img src="App Portfolio.jpg" alt="Figma Prototype" class="w-full h-80 object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center border-2 border-primary m-4">
+                        <h4 class="font-display text-2xl uppercase font-bold text-white mb-2 translate-y-4 group-hover:translate-y-0 transition duration-300">App Prototype </h4>
+                        <p class="text-primary text-xs uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Figma Design</p>
+                    </div>
+                </div>
+
+                <!-- NEW: Figma Project 2 (No Link) -->
+                <div class="project-card group relative overflow-hidden bg-cardBg cursor-pointer" data-category="uiux">
+                    <div class="overflow-hidden h-full">
+                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Figma Prototype" class="w-full h-80 object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center border-2 border-primary m-4">
+                        <h4 class="font-display text-2xl uppercase font-bold text-white mb-2 translate-y-4 group-hover:translate-y-0 transition duration-300">Interactive Mockup</h4>
+                        <p class="text-primary text-xs uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">UI/UX Design</p>
+                    </div>
+                </div>
+
+                <!-- NEW: Figma Project 3 (No Link) -->
+                <div class="project-card group relative overflow-hidden bg-cardBg cursor-pointer" data-category="uiux">
+                    <div class="overflow-hidden h-full">
+                        <img src="Mobile Concepts.jpg" alt="Figma Prototype" class="w-full h-80 object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center border-2 border-primary m-4">
+                        <h4 class="font-display text-2xl uppercase font-bold text-white mb-2 translate-y-4 group-hover:translate-y-0 transition duration-300">Mobile Concept</h4>
+                        <p class="text-primary text-xs uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Figma Design</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 (Data) -->
+                <div class="project-card group relative overflow-hidden bg-cardBg cursor-pointer" data-category="data">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dashboard" class="w-full h-80 object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center border-2 border-primary m-4">
+                        <h4 class="font-display text-2xl uppercase font-bold text-white mb-2 translate-y-4 group-hover:translate-y-0 transition duration-300">Sales Dashboard</h4>
+                        <p class="text-primary text-xs uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Power BI / Data Viz</p>
+                    </div>
+                </div>
+
+                <!-- Project 5 (Cloud) -->
+                <div class="project-card group relative overflow-hidden bg-cardBg cursor-pointer" data-category="cloud">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cloud App" class="w-full h-80 object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center border-2 border-primary m-4">
+                        <h4 class="font-display text-2xl uppercase font-bold text-white mb-2 translate-y-4 group-hover:translate-y-0 transition duration-300">AWS Kubernetes</h4>
+                        <p class="text-primary text-xs uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Cloud Deployment</p>
+                    </div>
+                </div>
+
+                <!-- Project 6 (Web) -->
+                <div class="project-card group relative overflow-hidden bg-cardBg cursor-pointer" data-category="web">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Portfolio" class="w-full h-80 object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center p-6 text-center border-2 border-primary m-4">
+                        <h4 class="font-display text-2xl uppercase font-bold text-white mb-2 translate-y-4 group-hover:translate-y-0 transition duration-300">Personal Portfolio</h4>
+                        <p class="text-primary text-xs uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Web Design / Dev</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com/OmkarSalvi15" target="_blank" class="inline-flex items-center gap-2 border border-slate-700 text-slate-400 hover:text-primary hover:border-primary font-display font-bold uppercase tracking-widest py-3 px-8 transition duration-300">
+                    View GitHub <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 fade-in-up section-title">
+                <h2 class="font-display text-6xl md:text-8xl font-bold uppercase leading-none">
+                    Get in <span class="text-outline">Touch</span>
+                </h2>
+                <div class="h-1 w-24 bg-primary mt-4 shadow-[0_0_10px_#06b6d4]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+                <!-- Info Cards -->
+                <div class="space-y-8 fade-in-up">
+                    <div class="p-8 border border-slate-800 hover:border-primary transition group bg-darker">
+                        <i class="fas fa-map-marker-alt text-primary text-3xl mb-4"></i>
+                        <h4 class="font-display text-xl uppercase font-bold mb-2">Location</h4>
+                        <p class="text-gray-400 font-light">Pune, Maharashtra, India</p>
+                    </div>
+                    
+                    <div class="p-8 border border-slate-800 hover:border-primary transition group bg-darker">
+                        <i class="fas fa-envelope text-primary text-3xl mb-4"></i>
+                        <h4 class="font-display text-xl uppercase font-bold mb-2">Email</h4>
+                        <p class="text-gray-400 font-light">omkarsalvi309@gmail.com</p>
+                    </div>
+
+                    <div class="p-8 border border-slate-800 hover:border-primary transition group bg-darker">
+                        <i class="fas fa-phone text-primary text-3xl mb-4"></i>
+                        <h4 class="font-display text-xl uppercase font-bold mb-2">Phone</h4>
+                        <p class="text-gray-400 font-light">+91 87671 51309</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2 fade-in-up delay-100">
+                    <form onsubmit="event.preventDefault(); alert('Thank you for your message! I will get back to you soon.');" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <input type="text" placeholder="NAME" class="w-full bg-transparent border-b border-slate-700 py-4 text-white focus:outline-none focus:border-primary transition font-display uppercase tracking-wider placeholder-slate-600" required>
+                            </div>
+                            <div>
+                                <input type="email" placeholder="EMAIL" class="w-full bg-transparent border-b border-slate-700 py-4 text-white focus:outline-none focus:border-primary transition font-display uppercase tracking-wider placeholder-slate-600" required>
+                            </div>
+                        </div>
+                        <div>
+                            <input type="text" placeholder="SUBJECT" class="w-full bg-transparent border-b border-slate-700 py-4 text-white focus:outline-none focus:border-primary transition font-display uppercase tracking-wider placeholder-slate-600" required>
+                        </div>
+                        <div>
+                            <textarea rows="4" placeholder="MESSAGE" class="w-full bg-transparent border-b border-slate-700 py-4 text-white focus:outline-none focus:border-primary transition font-display uppercase tracking-wider placeholder-slate-600" required></textarea>
+                        </div>
+                        <button type="submit" class="bg-primary text-dark font-display font-bold uppercase tracking-widest py-4 px-12 hover:bg-white transition duration-300 mt-4 shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)]">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-20 pb-10 border-t border-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+                <!-- Column 1: Brand Info -->
+                <div>
+                    <a href="#" class="text-3xl font-display font-bold text-white tracking-widest uppercase mb-6 block">Omkar<span class="text-primary">.</span></a>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6 font-light">
+                        Creating seamless digital experiences aligned with business objectives. 
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="font-display text-xl font-bold mb-8 text-white uppercase tracking-widest">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-slate-500 hover:text-primary transition-colors uppercase text-sm tracking-wider">Home</a></li>
+                        <li><a href="#about" class="text-slate-500 hover:text-primary transition-colors uppercase text-sm tracking-wider">About</a></li>
+                        <li><a href="#services" class="text-slate-500 hover:text-primary transition-colors uppercase text-sm tracking-wider">Services</a></li>
+                        <li><a href="#portfolio" class="text-slate-500 hover:text-primary transition-colors uppercase text-sm tracking-wider">Portfolio</a></li>
+                        <li><a href="#contact" class="text-slate-500 hover:text-primary transition-colors uppercase text-sm tracking-wider">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Socials -->
+                <div>
+                    <h4 class="font-display text-xl font-bold mb-8 text-white uppercase tracking-widest">Follow Me</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/OmkarSalvi15" target="_blank" class="w-12 h-12 border border-slate-800 flex items-center justify-center hover:bg-primary hover:text-dark hover:border-primary transition duration-300"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/omkar-salvi-51b056218" class="w-12 h-12 border border-slate-800 flex items-center justify-center hover:bg-primary hover:text-dark hover:border-primary transition duration-300"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-12 h-12 border border-slate-800 flex items-center justify-center hover:bg-primary hover:text-dark hover:border-primary transition duration-300"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Area -->
+            <div class="border-t border-slate-900 pt-8 text-center">
+                <p class="text-slate-600 text-xs uppercase tracking-widest">&copy; 2025 Omkar Salvi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Navigation Logic ---
+        const nav = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Sticky Nav & Scroll Spy
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-dark/95', 'backdrop-blur-md', 'border-slate-800');
+                nav.classList.remove('bg-transparent', 'border-transparent');
+            } else {
+                nav.classList.remove('bg-dark/95', 'backdrop-blur-md', 'border-slate-800');
+                nav.classList.add('bg-transparent', 'border-transparent');
+            }
+
+            // Scroll Spy
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary');
+                link.classList.add('text-gray-400');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.remove('text-gray-400');
+                    link.classList.add('text-primary');
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Intersection Observer for Animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    if(entry.target.querySelector('.count-up') && !entry.target.classList.contains('counted')) {
+                        runCounters(entry.target);
+                        entry.target.classList.add('counted');
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // --- Stats Counter ---
+        function runCounters(container) {
+            const counters = container.querySelectorAll('.count-up');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const speed = 200;
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // --- Chart.js Implementation for Skills ---
+        const createSkillChart = (id, percentage, color) => {
+            const ctx = document.getElementById(id).getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [percentage, 100 - percentage],
+                        backgroundColor: [color, '#1e293b'], // Dark slate background for empty part
+                        borderWidth: 0,
+                        hoverOffset: 0
+                    }]
+                },
+                options: {
+                    cutout: '85%',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createSkillChart('skillChart1', 90, '#06b6d4'); // Figma
+            createSkillChart('skillChart2', 85, '#06b6d4'); // Angular
+            createSkillChart('skillChart3', 80, '#06b6d4'); // Node
+            createSkillChart('skillChart4', 75, '#06b6d4'); // AWS
+        });
+
+        // --- Portfolio Filter ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Style Active Button
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-dark', 'border-primary', 'shadow-[0_0_10px_rgba(6,182,212,0.3)]');
+                    b.classList.add('text-gray-400', 'border-slate-700');
+                });
+                btn.classList.remove('text-gray-400', 'border-slate-700');
+                btn.classList.add('bg-primary', 'text-dark', 'border-primary', 'shadow-[0_0_10px_rgba(6,182,212,0.3)]');
+
+                const category = btn.getAttribute('data-filter');
+
+                projects.forEach(project => {
+                    if (category === 'all' || project.getAttribute('data-category') === category) {
+                        project.style.display = 'block';
+                        project.style.opacity = '0';
+                        setTimeout(() => project.style.opacity = '1', 50);
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
